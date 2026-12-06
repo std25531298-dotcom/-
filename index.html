@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: HOW IT IS DONE | إعداد وترجمة: حسين علي الموسوي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Amiri for Arabic, Merriweather & Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            arabicSerif: ['Amiri', 'serif'],
+            english: ['Inter', 'sans-serif'],
+            poetry: ['Merriweather', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1E293B',
+            accent: '#B45309',
+            accentLight: '#FEF3C7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & active reading highlight transitions */
+    body {
+      background-color: #F4F1EA;
+      color: #1E293B;
+    }
+    .speaking-highlight {
+      background-color: #FEF3C7 !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 4px 20px -2px rgba(217, 119, 6, 0.25) !important;
+      transform: translateY(-1px);
+    }
+    .poetry-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    }
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-arabic antialiased selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Title & Translator Credit -->
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-500 text-slate-950 rounded-full">CHAPTER 2</span>
+              <h1 class="text-lg sm:text-xl font-bold font-english tracking-tight text-amber-300" dir="ltr">HOW IT IS DONE</h1>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              الفصل الثاني: كيف يُصاغ الشعر (الأساليب الأدبية) — <span class="text-amber-400 font-semibold">إعداد وترجمة: حسين علي الموسوي</span>
+            </p>
+          </div>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-nav-btn" class="lg:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 transition" aria-label="قائمة الأجزاء">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Global Controls: Toggle Translation, Global Speed, Stop All -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Toggle Arabic Translation -->
+          <button id="toggle-ar-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition shadow-sm">
+            <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span id="toggle-ar-text">إخفاء الترجمة العربية</span>
+          </button>
+
+          <!-- Voice Selector -->
+          <select id="voice-select" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:border-amber-500 max-w-[165px]" title="اختر الصوت الإنجليزي">
+            <option value="">جاري تحميل الأصوات...</option>
+          </select>
+
+          <!-- Global Stop Audio Button -->
+          <button id="global-stop-btn" class="hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white transition shadow-md animate-pulse">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <rect x="5" y="5" width="10" height="10" rx="1.5" />
+            </svg>
+            <span>إيقاف الصوت</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Quick Jump Bar (Mobile & Tablet) -->
+    <div id="horizontal-nav" class="lg:hidden border-t border-slate-800 bg-slate-900/90 px-4 py-2 overflow-x-auto no-scrollbar flex items-center gap-2">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </header>
+
+  <!-- Main Layout Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- Desktop Sticky Sidebar Navigation -->
+      <aside class="hidden lg:block w-80 shrink-0">
+        <div class="sticky top-24 bg-white rounded-2xl shadow-sm border border-stone-200/90 p-5">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-200">
+            <h2 class="font-bold text-slate-800 text-base">أقسام الفصل (10 أجزاء)</h2>
+            <span class="text-xs font-medium px-2 py-0.5 bg-amber-100 text-amber-800 rounded-lg">12 صفحة</span>
+          </div>
+          <nav id="desktop-nav" class="space-y-1.5 max-h-[calc(100vh-12rem)] overflow-y-auto pr-1">
+            <!-- Populated dynamically via JS -->
+          </nav>
+
+          <!-- Audio Tips Box -->
+          <div class="mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
+            <p class="font-bold mb-1 flex items-center gap-1.5">
+              <span>🎧</span> نصيحة دراسية:
+            </p>
+            <p>اضغط على <strong>"قراءة البارت ببطء"</strong> أعلى كل قسم للاستماع للنص الإنجليزي كاملاً مع تظليل الفقرة المقروءة تلقائياً، أو اضغط أيقونة السماعة بجانب أي فقرة.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile Drawer Modal for Navigation -->
+      <div id="mobile-drawer" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm">
+        <div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+            <h2 class="font-bold text-lg text-slate-900">فهرس الأجزاء الدراسية</h2>
+            <button id="close-drawer-btn" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <nav id="drawer-nav" class="mt-4 space-y-2 overflow-y-auto flex-1">
+            <!-- Populated dynamically via JS -->
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Study Content Area -->
+      <main id="content-container" class="flex-1 min-w-0 space-y-10">
+        <!-- Banner Card -->
+        <div class="bg-gradient-to-l from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-700 relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
+              <span>الأدب الإنجليزي — التحليل والتذوق الشعري</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold font-english text-white mb-2" dir="ltr">
+              Chapter 2: HOW IT IS DONE
+            </h2>
+            <p class="text-amber-300 font-semibold text-base sm:text-lg mb-3">
+              الفصل الثاني: كيف يتم ذلك (أو كيف يُصاغ الشعر) — إعداد وترجمة: حسين علي الموسوي
+            </p>
+            <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
+              يحتوي هذا الموقع التفاعلي على النص الكامل للفصل الثاني (الصفحات 1 إلى 12) مقسماً إلى 10 أجزاء دراسية متكاملة، مع مشغل صوتي مخصص لكل بارت يقرأ النصوص والأبيات الشعرية باللغة الإنجليزية ببطء ووضوح لمساعدتك على الحفظ والفهم والنطق السليم.
+            </p>
+          </div>
+        </div>
+
+        <!-- Study Parts will be rendered here -->
+        <div id="parts-wrapper" class="space-y-10"></div>
+
+        <!-- Footer -->
+        <footer class="bg-white rounded-2xl p-6 border border-stone-200 text-center text-sm text-slate-600 shadow-sm">
+          <p class="font-bold text-slate-800">Chapter 2: HOW IT IS DONE — إعداد وترجمة: حسين علي الموسوي</p>
+          <p class="mt-1 text-xs text-slate-500">تم تصميم هذا التطبيق التعليمي لتسهيل دراسة التذوق الأدبي والأساليب الشعرية باللغتين الإنجليزية والعربية مع القراءة الصوتية البطيئة.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Message Box (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5 transition-all">
+    <span id="toast-icon">🔊</span>
+    <span id="toast-msg">جاري القراءة...</span>
+  </div>
+
+  <script>
+    /**
+     * Complete dataset for Chapter 2: HOW IT IS DONE (Pages 1 to 12)
+     * Divided into 10 logical study parts with exact English text and Arabic translation.
+     */
+    const STUDY_PARTS = [
+      {
+        id: 'part-1',
+        number: 1,
+        category: 'Introduction | مقدمة',
+        enTitle: 'Introduction to Literary Appreciation & Poetry Devices',
+        arTitle: 'مقدمة في التذوق الأدبي والأساليب الشعرية',
+        pages: 'Page 1 (p. 14)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "So far we have confined ourselves to a study of what a poem says. This is the first step to understanding how a poet expresses himself. 'Literary Appreciation' is no more than this. Finding the meaning of a poem and the intentions of the writer are simply the means.",
+            ar: "حتى الآن، قصرنا أنفسنا على دراسة ما تقوله القصيدة. وهذه هي الخطوة الأولى لفهم كيف يعبر الشاعر عن نفسه. إن \"التذوق الأدبي\" لا يتعدى كونه هذا الأمر. فإيجاد معنى القصيدة ونوايا الكاتب هما ببساطة الوسيلة لتحقيق ذلك."
+          },
+          {
+            type: 'prose',
+            en: "It is hard to define exactly what a poem is and to state why it gives us pleasure. The subject-matter of a poem is not necessarily the most important thing about it. Any poem sets out to convey a great deal more than an idea and it is this that distinguishes it from prose. The delight we get when reading poetry often comes from its musical qualities, or from the striking way a poet uses words. But this can only be a partial explanation, for poetry does not follow hard and fast rules: every poem is unique and has special qualities of its own. Some of these, however, are properties common to all poetry. If we are to appreciate poetry, it is necessary to learn how to recognize these 'special qualities'. They are called devices and can be found when we analyse a poem. For the sake of convenience, devices may be divided into three groups: structural, sense, and sound. When writing an appreciation of poetry, it is not enough to be able to point out devices. You must always explain what effect they have and how they help the poet to fulfil his intentions.",
+            ar: "من الصعب أن نحدد بالضبط ما هي القصيدة وأن نبين لماذا تمنحنا المتعة. فموضوع القصيدة ليس بالضرورة أهم شيء فيها. إن أي قصيدة تهدف إلى نقل ما هو أكثر بكثير من مجرد فكرة، وهذا ما يميزها عن النثر. والمتعة التي نحصل عليها عند قراءة الشعر غالباً ما تأتي من خصائصه الموسيقية، أو من الطريقة اللافتة التي يستخدم بها الشاعر الكلمات. ولكن هذا لا يمكن أن يكون إلا تفسيراً جزئياً، لأن الشعر لا يتبع قواعد صارمة وثابتة؛ فكل قصيدة فريدة من نوعها ولها صفاتها الخاصة. ومع ذلك، فإن بعض هذه الصفات هي خصائص مشتركة في كل الشعر. وإذا أردنا أن نتذوق الشعر، فمن الضروري أن نتعلم كيف نتعرف على هذه \"الصفات الخاصة\". وتُسمى هذه الصفات \"الأساليب الأدبية\" (أو الأدوات الفنية) ويمكن العثور عليها عندما نحلل قصيدة ما. ومن باب التسهيل، يمكن تقسيم هذه الأساليب إلى ثلاث مجموعات: أساليب بنائية (هيكلية)، وأساليب معنوية (حسية)، وأساليب صوتية. وعند كتابة تذوق أدبي للشعر، لا يكفي أن تكون قادراً على الإشارة إلى هذه الأساليب فحسب، بل يجب عليك دائماً أن تشرح ما هو تأثيرها وكيف تساعد الشاعر على تحقيق نواياه."
+          },
+          {
+            type: 'prose',
+            en: "In the analysis of devices that follows, all the examples have been drawn from the poems you studied in the preceding chapter.",
+            ar: "في تحليل الأساليب الأدبية التالي، تم استخلاص جميع الأمثلة من القصائد التي درستها في الفصل السابق."
+          }
+        ]
+      },
+      {
+        id: 'part-2',
+        number: 2,
+        category: 'Structural Devices | الأساليب البنائية',
+        enTitle: 'Structural Devices: Contrast',
+        arTitle: 'الأساليب البنائية (الهيكلية): التضاد (المقابلة)',
+        pages: 'Pages 2–3 (p. 15)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Contrast, illustration, repetition: these indicate the way a whole poem has been built and become apparent as soon as the meaning of the poem has been found.",
+            ar: "التضاد (المقابلة)، التصوير (التوضيح)، والتكرار: تشير هذه الأساليب إلى الطريقة التي بنيت بها القصيدة بأكملها، وتصبح واضحة بمجرد التوصل إلى معنى القصيدة."
+          },
+          {
+            type: 'prose',
+            en: "Contrast. This is one of the most common of all structural devices. It occurs when we find two completely opposite pictures side by side. Sometimes the contrast is immediately obvious and sometimes implied.",
+            ar: "التضاد (المقابلة): يُعد هذا من أكثر الأساليب البنائية شيوعاً على الإطلاق. ويحدث عندما نجد صورتين متناقضتين تماماً جنباً إلى جنب. وأحياناً يكون التضاد واضحاً على الفور، وأحياناً يكون ضمنياً (غير مباشر)."
+          },
+          {
+            type: 'prose',
+            en: "Contrast of the most direct kind can be found in the poem Cargoes, where a direct comparison is made between ancient and modern times: the last ship differs greatly from the first two.",
+            ar: "يمكن العثور على أكثر أنواع التضاد مباشرةً في قصيدة \"حمولات\" (Cargoes)، حيث تُعقد مقارنة مباشرة بين العصور القديمة والحديثة؛ فالسفينة الأخيرة تختلف اختلافاً كبيراً عن السفينتين الأوليين."
+          },
+          {
+            type: 'prose',
+            en: "In the lines from The Ancient Mariner there is contrast between the motion of the ship which was travelling so quickly that it 'burst into that silent sea' and the complete lack of motion which immediately follows: 'Down dropt the breeze, the sails dropt down'.",
+            ar: "في الأبيات المأخوذة من قصيدة \"الملاح القديم\" (The Ancient Mariner) يوجد تضاد بين حركة السفينة التي كانت تسير بسرعة كبيرة لدرجة أنها \"اندفعت بقوة إلى ذلك البحر الصامت\"، وبين الانعدام التام للحركة الذي يلي ذلك مباشرة: \"سكن النسيم، وتدلت الأشرعة\"."
+          },
+          {
+            type: 'prose',
+            en: "Similarly in Ozymandias the great broken statue is seen against the background of the vast and empty desert:",
+            ar: "وبالمثل، في قصيدة \"أوزيماندياس\" (Ozymandias) يُرى التمثال العظيم المحطم على خلفية الصحراء الشاسعة والخالية:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'Ozymandias',
+            en: "Round the decay\nOf that colossal wreck, boundless and bare\nThe lone and level sands stretch far away.",
+            ar: "حول حطام\nذلك الهيكل العملاق، بلا حدود وجرداء\nتمتد الرمال الموحشة والمستوية بعيداً."
+          },
+          {
+            type: 'exercise',
+            en: "In the two poems Break, Break, Break and Lucy the contrast between life and death is implied. Turn back to both poems and see if you can find out how this contrast has been drawn.",
+            ar: "في قصيدتي \"تكسر، تكسر، تكسر\" (Break, Break, Break) و \"لوسي\" (Lucy) يكون التضاد بين الحياة والموت ضمنياً. ارجع إلى كلتا القصيدتين وانظر ما إذا كان بإمكانك اكتشاف كيف تم رسم هذا التضاد."
+          }
+        ]
+      },
+      {
+        id: 'part-3',
+        number: 3,
+        category: 'Structural Devices | الأساليب البنائية',
+        enTitle: 'Structural Devices: Illustration',
+        arTitle: 'الأساليب البنائية: التصوير (التوضيح بالصور)',
+        pages: 'Pages 3–4 (pp. 15–16)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Illustration. This is an example which usually takes the form of a vivid picture by which a poet may make an idea clear. Pictures of this sort occur in all the poems you have studied.",
+            ar: "التصوير (التوضيح بالصور): هو مثال يتخذ عادةً شكل صورة حية يوضح الشاعر من خلالها فكرة ما. وتظهر صور من هذا النوع في جميع القصائد التي درستها."
+          },
+          {
+            type: 'prose',
+            en: "Cargoes consists of three such pictures each of which represents the poet's view of different ages. The poet means to show that bygone times were refined and gracious and that modern times are squalid: the quinquireme is 'rowing home to haven', the galleon 'dipping through the tropics' while the 'dirty British coaster' is 'butting through the channel'.",
+            ar: "تتكون قصيدة \"حمولات\" (Cargoes) من ثلاث صور من هذا القبيل، تمثل كل منها نظرة الشاعر إلى عصور مختلفة. ويقصد الشاعر أن يبين أن العصور الغابرة كانت راقية وكريمة، وأن العصور الحديثة قذرة وبائسة: فالسفينة الخماسية المجاديف \"تجدف عائدة إلى الملاذ الآمن\"، والسفينة الشراعية الإسبانية \"تتمايل عبر المناطق الاستوائية\"، بينما \"سفينة الشحن الساحلية البريطانية القذرة\" \"تشق طريقها بعنف (تنطح) عبر القناة\"."
+          },
+          {
+            type: 'prose',
+            en: "In Break, Break, Break there are pictures of the fisherman's boy, the sailor lad and the stately ships. It is by these means that the poet stresses the fact that life goes on when someone dies or suffers.",
+            ar: "في قصيدة \"تكسر، تكسر، تكسر\" (Break, Break, Break) توجد صور لابن الصياد، والفتى البحار، والسفن المهيبة. ومن خلال هذه الوسائل يؤكد الشاعر على حقيقة أن الحياة تستمر عندما يموت شخص ما أو يعاني."
+          },
+          {
+            type: 'prose',
+            en: "The picture given in Ozymandias illustrates the idea of the vanity of human wishes. The description of the broken statue of a cruel and powerful king gives the lines:",
+            ar: "توضح الصورة المقدمة في قصيدة \"أوزيماندياس\" (Ozymandias) فكرة بطلان (غرور) الرغبات البشرية. إن وصف التمثال المحطم لملك قاسٍ وقوي يمنح البيتين التاليين:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'Ozymandias',
+            en: "My name is Ozymandias, king of kings:\nLook on my works, ye Mighty, and despair!",
+            ar: "اسمي أوزيماندياس، ملك الملوك:\nانظروا إلى أعمالي، أيها الجبابرة، وايأسوا!"
+          },
+          {
+            type: 'prose',
+            en: "tremendous force. The vain, proud king who thought he would be remembered and feared for ever is now nothing more than a 'colossal wreck' in the desert.",
+            ar: "قوة هائلة. فالملك المغرور المتكبر الذي ظن أنه سيُذكر ويُخشى إلى الأبد، لم يعد الآن أكثر من مجرد \"حطام عملاق\" في الصحراء."
+          },
+          {
+            type: 'prose',
+            en: "Each of the stanzas in The Ancient Mariner with the exception of the first is meant to bring home the idea that the ship is motionless: the sails drop down, the sun stands directly above the mast, and:",
+            ar: "تهدف كل مقطوعة شعرية في قصيدة \"الملاح القديم\" (The Ancient Mariner) باستثناء الأولى إلى ترسيخ فكرة أن السفينة ساكنة بلا حراك؛ فالأشرعة تتدلى، والشمس تقف مباشرة فوق الصاري، و:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner',
+            en: "Day after day, day after day,\nWe stuck, nor breath nor motion.",
+            ar: "يوماً بعد يوم، يوماً بعد يوم،\nعلقنا، فلا نسمة هواء ولا حركة."
+          },
+          {
+            type: 'exercise',
+            en: "Turn back to the poems Lucy, To a Poet a Thousand Years Hence, and On His Eighty-sixth Birthday and see if you can find similar pictures. Explain their purpose in the poems.",
+            ar: "ارجع إلى قصائد \"لوسي\" (Lucy)، و \"إلى شاعر بعد ألف عام من الآن\" (To a Poet a Thousand Years Hence)، و \"في عيد ميلاده السادس والثمانين\" (On His Eighty-sixth Birthday) وانظر ما إذا كان بإمكانك العثور على صور مماثلة. واشرح الغرض منها في القصائد."
+          }
+        ]
+      },
+      {
+        id: 'part-4',
+        number: 4,
+        category: 'Structural Devices | الأساليب البنائية',
+        enTitle: 'Structural Devices: Repetition',
+        arTitle: 'الأساليب البنائية: التكرار',
+        pages: 'Pages 4–5 (pp. 16–17)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Repetition. Poets often repeat single lines or whole stanzas at intervals to emphasize a particular idea. Repetition is to be found in poetry which is aiming at special musical effects or when a poet wants us to pay very close attention to something.",
+            ar: "التكرار: غالباً ما يكرر الشعراء أبياتاً مفردة أو مقطوعات كاملة على فترات للتأكيد على فكرة معينة. ويُوجد التكرار في الشعر الذي يهدف إلى إحداث تأثيرات موسيقية خاصة، أو عندما يريد الشاعر منا أن نولي اهتماماً وثيقاً للغاية لشيء ما."
+          },
+          {
+            type: 'prose',
+            en: "Note the repetition of the word 'water' in these lines from the Ancient Mariner:",
+            ar: "لاحظ تكرار كلمة \"ماء\" في هذه الأبيات من قصيدة \"الملاح القديم\":"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner',
+            en: "Water, water, everywhere,\nAnd all the boards did shrink;\nWater, water, everywhere\nNor any drop to drink.",
+            ar: "ماء، ماء، في كل مكان،\nوجميع الألواح الخشبية انكمشت؛\nماء، ماء، في كل مكان\nولا توجد قطرة واحدة للشرب."
+          },
+          {
+            type: 'prose',
+            en: "The poet makes us feel how vast the ocean is by repeating the word 'water' over and over again. At the same time he helps us to understand how thirsty the sailors are. For them, water is something that is everywhere and at the same moment nowhere.",
+            ar: "يجعلنا الشاعر نشعر بمدى شساعة المحيط من خلال تكرار كلمة \"ماء\" مراراً وتكراراً. وفي الوقت نفسه، يساعدنا على فهم مدى عطش البحارة. فبالنسبة لهم، الماء هو شيء موجود في كل مكان وفي اللحظة نفسها غير موجود في أي مكان."
+          },
+          {
+            type: 'prose',
+            en: "In On his Eighty-sixth Birthday the last words in the first lines of each stanza are repeated: 'faith with me', 'since have said', and 'overmuch'. This gives the poem a fine musical quality and points to the subject-matter of each stanza. That the world has 'kept faith' with him is an important idea and is given twice. This links up with the promise in the last stanza: a promise which has not been broken because the poet listened attentively to the oft-repeated warning in the second stanza.",
+            ar: "في قصيدة \"في عيد ميلاده السادس والثمانين\" (On his Eighty-sixth Birthday) تتكرر الكلمات الأخيرة في الأبيات الأولى من كل مقطوعة: \"وفى بعهده معي\" (faith with me)، \"منذ ذلك الحين قلت\" (since have said)، و \"الكثير جداً\" (overmuch). وهذا يمنح القصيدة طابعاً موسيقياً جميلاً ويشير إلى موضوع كل مقطوعة. إن فكرة أن العالم قد \"وفى بعهده\" معه هي فكرة مهمة وقد ذُكرت مرتين. ويرتبط هذا بالوعد الموجود في المقطوعة الأخيرة؛ وهو وعد لم يُنكث لأن الشاعر استمع بانتباه إلى التحذير الذي تكرر كثيراً في المقطوعة الثانية."
+          }
+        ]
+      },
+      {
+        id: 'part-5',
+        number: 5,
+        category: 'Sense Devices | الأساليب المعنوية',
+        enTitle: 'Sense Devices: Simile',
+        arTitle: 'الأساليب المعنوية (الحسية / البلاغية): التشبيه',
+        pages: 'Pages 5–6 (pp. 17–18)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Simile, metaphor, personification. Simile and metaphor are very special devices indeed. Their peculiar effect lies in the way apparently unrelated objects or ideas are brought together. A poet often compels us to fix our attention on one object while comparing it with another. It may be said that the quality of a poet often depends on his ability to bring together objects and ideas which are unconnected.",
+            ar: "التشبيه، الاستعارة، والتشخيص (التجسيد): إن التشبيه والاستعارة هما أسلوبان مميزان للغاية حقاً. ويكمن تأثيرهما الفريد في الطريقة التي يتم بها الجمع بين أشياء أو أفكار تبدو غير مترابطة في الظاهر. فغالباً ما يجبرنا الشاعر على تركيز انتباهنا على شيء واحد بينما يقارنه بشيء آخر. ويمكن القول إن جودة الشاعر غالباً ما تعتمد على قدرته على الربط بين الأشياء والأفكار غير المتصلة ببعضها البعض."
+          },
+          {
+            type: 'prose',
+            en: "Simile. This is a direct comparison and can be recognized by the use of the words like and as.",
+            ar: "التشبيه (Simile): هو مقارنة مباشرة ويمكن التعرف عليه من خلال استخدام كلمتي \"مثل\" (like) و \"كـ\" (as)."
+          },
+          {
+            type: 'prose',
+            en: "The most striking example of simile in the poems you have studied occurs in these lines from The Ancient Mariner:",
+            ar: "يظهر أبرز مثال على التشبيه في القصائد التي درستها في هذه الأبيات من قصيدة \"الملاح القديم\":"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner',
+            en: "Day after day, day after day,\nWe stuck, nor breath nor motion;\nAs idle as a painted ship\nUpon a painted ocean.",
+            ar: "يوماً بعد يوم، يوماً بعد يوم،\nعلقنا، فلا نسمة هواء ولا حركة؛\nساكنة كسفينة مرسومة\nفوق محيط مرسوم."
+          },
+          {
+            type: 'prose',
+            en: "By relating the real ship to a painted one, Coleridge enables us to imagine just how still the ship was. We immediately see it like a ship in the middle of a painted picture, unmoving, and unchanging, destined to stay in the same place for ever.",
+            ar: "من خلال ربط السفينة الحقيقية بسفينة مرسومة، يمكّننا كوليردج من تخيل مدى سكون السفينة. فنراها على الفور كسفينة في وسط لوحة فنية، لا تتحرك ولا تتغير، ومُقدّر لها أن تبقى في المكان نفسه إلى الأبد."
+          },
+          {
+            type: 'prose',
+            en: "In the poem Lucy, Wordsworth compares the girl to a star:",
+            ar: "في قصيدة \"لوسي\" (Lucy)، يشبه وردزورث الفتاة بنجمة:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'Lucy',
+            en: "Fair as a star, when only one\nIs shining in the sky.",
+            ar: "جميلة كنجمة، عندما تكون وحيدة\nتسطع في السماء."
+          },
+          {
+            type: 'prose',
+            en: "By bringing together the girl and the star (and making it the very first star of the evening), the poet helps us to understand that Lucy had the sort of beauty one could easily fail to notice.",
+            ar: "من خلال الجمع بين الفتاة والنجمة (وجعلها أول نجمة تظهر في المساء)، يساعدنا الشاعر على فهم أن لوسي كانت تتمتع بذلك النوع من الجمال الذي قد يغفل المرء عن ملاحظته بسهولة."
+          },
+          {
+            type: 'prose',
+            en: "The poem To a Poet a Thousand Years Hence contains these lines:",
+            ar: "تحتوي قصيدة \"إلى شاعر بعد ألف عام من الآن\" على هذين البيتين:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'To a Poet a Thousand Years Hence',
+            en: "Like a wind\nThat falls at eve our fancies blow.",
+            ar: "مثل ريح\nتهدأ عند المساء تهب خيالاتنا."
+          },
+          {
+            type: 'prose',
+            en: "Here the poet has deliberately chosen a common simile (he says himself it is three thousand years old) to convey the idea that over the course of thousands of years essentially the same conditions prevail no matter how much material progress man may make.",
+            ar: "هنا اختار الشاعر عمداً تشبيهاً شائعاً (يقول هو نفسه إن عمره ثلاثة آلاف عام) لينقل فكرة أنه على مدار آلاف السنين تسود الظروف نفسها جوهرياً مهما بلغ التقدم المادي الذي قد يحرزه الإنسان."
+          }
+        ]
+      },
+      {
+        id: 'part-6',
+        number: 6,
+        category: 'Sense Devices | الأساليب المعنوية',
+        enTitle: 'Sense Devices: Metaphor',
+        arTitle: 'الأساليب المعنوية: الاستعارة',
+        pages: 'Pages 6–8 (pp. 18–19)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Metaphor. This is rather like a simile except that the comparison is not direct but implied: the words like and as are not used. The poet does not say that one object is like another; he says it is another.",
+            ar: "الاستعارة (Metaphor): تشبه إلى حد ما التشبيه، باستثناء أن المقارنة ليست مباشرة بل ضمنية: فلا تُستخدم كلمتا \"مثل\" (like) و \"كـ\" (as). فالشاعر لا يقول إن شيئاً ما يشبه شيئاً آخر؛ بل يقول إنه هو ذلك الشيء الآخر."
+          },
+          {
+            type: 'prose',
+            en: "In the poem Lucy, Wordsworth does not say that the girl was like a violet. He writes:",
+            ar: "في قصيدة \"لوسي\"، لا يقول وردزورث إن الفتاة كانت مثل زهرة البنفسج، بل يكتب:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'Lucy',
+            en: "A violet by a mossy stone\nHalf hidden from the eye.",
+            ar: "زهرة بنفسج بجانب حجر مكسو بالطحالب\nنصف مخفية عن العين."
+          },
+          {
+            type: 'prose',
+            en: "Lucy, in these lines, is a violet. The metaphor vividly expresses the basic idea of the poem: it represents a girl of rare beauty who 'lived unknown'. A violet half hidden by a stone is similarly something rare and beautiful which, for most people, 'lives unknown'.",
+            ar: "لوسي، في هذه الأبيات، هي زهرة بنفسج. وتعبر هذه الاستعارة بوضوح عن الفكرة الأساسية للقصيدة؛ فهي تمثل فتاة ذات جمال نادر \"عاشت مجهولة\". وزهرة البنفسج نصف المخفية خلف حجر هي بالمثل شيء نادر وجميل \"يعيش مجهولاً\" بالنسبة لمعظم الناس."
+          },
+          {
+            type: 'prose',
+            en: "The line 'the furrow followed free' from the Ancient Mariner is also a metaphor because a furrow, when taken literally is only to be found in a ploughed field. In this context it is used to describe the speed of the ship: it went so rapidly that it made a 'furrow' in the sea. Turn back to this poem and find another example of metaphor.",
+            ar: "كما أن البيت \"والأخدود يتبعها بحرية\" من قصيدة \"الملاح القديم\" هو استعارة أيضاً، لأن الأخدود (شق المحراث)، عندما يُؤخذ بمعناه الحرفي، لا يوجد إلا في حقل محروث. وفي هذا السياق، يُستخدم لوصف سرعة السفينة؛ فقد كانت تسير بسرعة كبيرة لدرجة أنها شقت \"أخدوداً\" في البحر. ارجع إلى هذه القصيدة وابحث عن مثال آخر للاستعارة."
+          },
+          {
+            type: 'prose',
+            en: "Shelley, in Ozymandias, compresses a great deal of meaning into the metaphor 'The hand that mocked them and the heart that fed.' Though on the surface he appears to be describing nothing more than a broken statue, he manages to combine with it a description of the character of the king who died long ago. The word 'them' refers to 'those passions' (line 6); 'the hand that mocked them' is therefore the sculptor's; 'the heart that fed (them)' is the king's.",
+            ar: "يختزل شيلي، في قصيدة \"أوزيماندياس\"، قدراً كبيراً من المعنى في الاستعارة \"اليد التي حاكتها (سخرت منها) والقلب الذي غذاها\". فعلى الرغم من أنه يبدو في الظاهر وكأنه لا يصف أكثر من مجرد تمثال محطم، إلا أنه ينجح في أن يدمج مع ذلك وصفاً لشخصية الملك الذي مات منذ زمن بعيد. تشير كلمة \"ها\" (them) إلى \"تلك الأهواء / المشاعر\" (في البيت السادس)؛ وبالتالي فإن \"اليد التي حاكتها\" هي يد النحات؛ و \"القلب الذي غذاها\" هو قلب الملك."
+          },
+          {
+            type: 'exercise',
+            en: "Explain the purpose of the following metaphors taken from the remaining poems you have read:\n\nCargoes:\n'Butting through the Channel in the mad March days'.\n\nTo a Poet a Thousand Years Hence:\n'sweet archaic song'.\n'Send you my words for messengers / The way I shall not pass along'.\n'ride secure the cruel sky'.\n'bright-eyed love'.\n\nOn his Eighty-sixth Birthday:\n'... that mysterious voice you shed / From clouds and hills around'.\n'they dropped underground'.\n'neutral-tinted haps'.",
+            ar: "اشرح الغرض من الاستعارات التالية المأخوذة من بقية القصائد التي قرأتها:\n\n• حمولات (Cargoes):\n\"تشق طريقها بعنف (تنطح) عبر القناة في أيام مارس المجنونة\".\n\n• إلى شاعر بعد ألف عام من الآن (To a Poet a Thousand Years Hence):\n\"أغنية عتيقة عذبة\".\n\"أرسل إليك كلماتي كرسل / في الطريق الذي لن أعبره\".\n\"تمخر آمنة عباب السماء القاسية\".\n\"حب متألق العينين\".\n\n• في عيد ميلاده السادس والثمانين (On his Eighty-sixth Birthday):\n\"... ذلك الصوت الغامض الذي تبثه / من الغيوم والتلال المحيطة\".\n\"سقطوا تحت الثرى (ماتوا)\".\n\"أحداث محايدة اللون (باهتة)\"."
+          }
+        ]
+      },
+      {
+        id: 'part-7',
+        number: 7,
+        category: 'Sense Devices | الأساليب المعنوية',
+        enTitle: 'Sense Devices: Personification',
+        arTitle: 'الأساليب المعنوية: التشخيص (التجسيد)',
+        pages: 'Page 8 (p. 19)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Personification. This occurs when inanimate objects are given a human form, or when they are made to speak.",
+            ar: "التشخيص (التجسيد - Personification): يحدث هذا عندما تُمنح الجمادات (الأشياء غير الحية) شكلاً بشرياً، أو عندما تُجعل تتكلم."
+          },
+          {
+            type: 'prose',
+            en: "There is only one instance of this device in the poems you have read and it is to be found in On his Eighty-sixth Birthday. The world 'speaks' these words:",
+            ar: "يوجد مثال واحد فقط على هذا الأسلوب في القصائد التي قرأتها، ويوجد في قصيدة \"في عيد ميلاده السادس والثمانين\". حيث \"يتحدث\" العالم بهذه الكلمات:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'On his Eighty-sixth Birthday',
+            en: "Many have loved me desperately,\nMany with smooth serenity,\nWhile some have shown contempt of me\nTill they dropped underground.",
+            ar: "كثيرون أحبوني بجنون (بيأس)،\nوكثيرون بهدوء وسكينة،\nبينما أظهر لي البعض احتقاراً\nحتى سقطوا تحت الثرى."
+          },
+          {
+            type: 'prose',
+            en: "By means of personification here the poet underlines the close relationship that existed between himself and the world.",
+            ar: "من خلال التشخيص هنا، يؤكد الشاعر على العلاقة الوثيقة التي كانت قائمة بينه وبين العالم."
+          }
+        ]
+      },
+      {
+        id: 'part-8',
+        number: 8,
+        category: 'Sound Devices | الأساليب الصوتية',
+        enTitle: 'Sound Devices: Alliteration & Onomatopoeia',
+        arTitle: 'الأساليب الصوتية: الجناس الاستهلالي والمحاكاة الصوتية',
+        pages: 'Pages 8–10 (pp. 19–20)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Alliteration, onomatopoeia, rhyme, assonance, rhythm. These have difficult names but they are not as hard as they look. All of them add considerably to the musical quality a poem has when it is read aloud.",
+            ar: "الجناس الاستهلالي (تكرار الحروف الساكنة)، المحاكاة الصوتية، القافية، السجع الصوتي (توافق حروف العلة / القافية الناقصة)، والإيقاع: تحمل هذه الأساليب أسماء صعبة ولكنها ليست بالصعوبة التي تبدو عليها، وجميعها تضيف قدراً كبيراً إلى الجودة الموسيقية التي تتمتع بها القصيدة عند قراءتها بصوت عالٍ."
+          },
+          {
+            type: 'prose',
+            en: "Alliteration. This is the repetition of the same sound at frequent intervals. One of the most obvious examples from the poems you have read occurs in The Ancient Mariner:",
+            ar: "الجناس الاستهلالي (تكرار الحرف الساكن الأول - Alliteration): هو تكرار الصوت نفسه على فترات متقاربة. وأحد أوضح الأمثلة من القصائد التي قرأتها يرد في قصيدة \"الملاح القديم\":"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner',
+            en: "The fair breeze blew, the white foam flew,\nThe furrow followed free.",
+            ar: "هب النسيم العليل، وتطاير الزبد الأبيض،\nوتبعها الأخدود بحرية."
+          },
+          {
+            type: 'prose',
+            en: "The repeated 'b's and 'f's here make the lines run quickly and give the impression of a ship travelling at high speed. Further on, the line 'Day after day, day after day' with its repeated 'd' sound suggests both monotony and immobility.",
+            ar: "إن تكرار حرفي \"b\" و \"f\" هنا يجعل الأبيات تجري بسرعة ويعطي انطباعاً بسفينة تسير بسرعة عالية. وبعد ذلك بقليل، فإن البيت: \"يوماً بعد يوم، يوماً بعد يوم\" (Day after day, day after day) بما فيه من تكرار لصوت حرف \"d\" يوحي بالرتابة والجمود (انعدام الحركة) معاً."
+          },
+          {
+            type: 'prose',
+            en: "Another good example of alliteration occurs in Cargoes:",
+            ar: "ويظهر مثال جيد آخر على الجناس الاستهلالي في قصيدة \"حمولات\":"
+          },
+          {
+            type: 'poetry',
+            poemName: 'Cargoes',
+            en: "Dirty British coaster with a salt-caked smoke-stack",
+            ar: "سفينة شحن ساحلية بريطانية قذرة ذات مدخنة مغطاة بالملح المتكتل"
+          },
+          {
+            type: 'prose',
+            en: "The soft 's' and hard 'k' sounds add to the verbal description of the small and dirty coaster which is butting its way across the Channel and even further stress the grace and beauty of movement of the ships that went before.",
+            ar: "تضيف أصوات \"s\" الناعمة و \"k\" القوية (الخشنة) إلى الوصف اللفظي لسفينة الشحن الصغيرة والقذرة التي تشق طريقها بعنف عبر القناة، وتؤكد بشكل أكبر على رشاقة وجمال حركة السفن التي سبقتها."
+          },
+          {
+            type: 'exercise',
+            en: "Explain the effect of:\n'boundless and bare.\nThe lone and level sands stretch far away.'\nfrom Ozymandias and find other examples in the same poem.",
+            ar: "اشرح تأثير:\n\"بلا حدود وجرداء.\nتمتد الرمال الموحشة والمستوية بعيداً.\"\nمن قصيدة \"أوزيماندياس\"، وابحث عن أمثلة أخرى في القصيدة نفسها."
+          },
+          {
+            type: 'prose',
+            en: "Onomatopoeia occurs in words which imitate sounds and thus suggest the object described: words like cuckoo, hum, buzz, swish, crash, jangle, etc. There are no striking instances of this device in the poems you have read but examples will be found in the poems given for study in Chapters 3 and 4.",
+            ar: "المحاكاة الصوتية (أسماء الأصوات - Onomatopoeia): تحدث في الكلمات التي تقلد الأصوات وبالتالي توحي بالشيء الموصوف: كلمات مثل cuckoo (صوت الوقواق)، hum (طنين / همهمة)، buzz (أزيز)، swish (حفيف)، crash (تحطم)، jangle (قعقعة)، إلخ. لا توجد أمثلة بارزة على هذا الأسلوب في القصائد التي قرأتها، ولكن ستوجد أمثلة في القصائد المقررة للدراسة في الفصلين الثالث والرابع."
+          }
+        ]
+      },
+      {
+        id: 'part-9',
+        number: 9,
+        category: 'Sound Devices | الأساليب الصوتية',
+        enTitle: 'Sound Devices: Rhyme & Assonance',
+        arTitle: 'الأساليب الصوتية: القافية والسجع الصوتي (القافية الناقصة)',
+        pages: 'Pages 10–11 (pp. 20–21)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Rhyme. This usually occurs at line endings in poetry and consists of words which have the same sound; the letters preceding the vowel, must, however, be unlike in sound. For instance: 'night' and 'sight' are true rhymes; 'night' and 'knight' or 'sight' and 'site' are not.",
+            ar: "القافية (Rhyme): تحدث عادةً في نهايات الأبيات الشعرية وتتكون من كلمات لها الصوت نفسه؛ ومع ذلك، يجب أن تكون الحروف التي تسبق حرف العلة مختلفة في الصوت. على سبيل المثال: \"night\" و \"sight\" هما قافيتان حقيقيتان؛ أما \"night\" و \"knight\" أو \"sight\" و \"site\" فليستا كذلك."
+          },
+          {
+            type: 'prose',
+            en: "Skilful rhyming can be very effective indeed as we can see from the stanzas from the Ancient Mariner. At the beginning of the poem there are not only rhymes at the end of each line, but internal rhymes as well, that is two rhyming words within a single line:",
+            ar: "يمكن للتقفية الماهرة أن تكون فعالة للغاية حقاً كما يمكننا أن نرى من مقطوعات قصيدة \"الملاح القديم\". ففي بداية القصيدة لا توجد قوافٍ في نهاية كل بيت فحسب، بل توجد قوافٍ داخلية أيضاً، أي كلمتان مقفاتان داخل البيت الواحد:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner (Internal Rhymes)',
+            en: "The fair breeze blew, the white foam flew,\nThe furrow followed free;\nWe were the first that ever burst\nInto that silent sea.",
+            ar: "هب النسيم العليل (blew)، وتطاير الزبد الأبيض (flew)،\nوتبعها الأخدود بحرية (free)؛\nكنا أول (first) من اندفع على الإطلاق (burst)\nإلى ذلك البحر الصامت (sea)."
+          },
+          {
+            type: 'prose',
+            en: "So many rhymes in rapid succession quicken the pace of the poem. When the ship stops, Coleridge does not use internal rhymes and the pace becomes much slower:",
+            ar: "إن هذا العدد الكبير من القوافي المتتالية بسرعة يسرّع من وتيرة القصيدة. وعندما تتوقف السفينة، لا يستخدم كوليردج القوافي الداخلية فتصبح الوتيرة أبطأ بكثير:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner (Slow Pace)',
+            en: "All in a hot and copper sky,\nThe bloody Sun, at noon\nRight up above the mast did stand,\nNo bigger than the Moon.",
+            ar: "الكل تحت سماء حارة ونحاسية،\nالشمس الدامية، عند الظهيرة\nوقفت مباشرة فوق الصاري،\nليست أكبر من القمر."
+          },
+          {
+            type: 'prose',
+            en: "There are only two rhymes here as opposed to six in the previous stanza.",
+            ar: "لا توجد هنا سوى قافيتين فقط مقابل ست قوافٍ في المقطوعة السابقة."
+          },
+          {
+            type: 'prose',
+            en: "Poets handle rhymes with great care. If they are used too much a poem may be made monotonous. Notice how Masefield avoids monotony in Cargoes by using only two rhymes in each stanza: Palestine and wine, shores and moidores, days and trays.",
+            ar: "يتعامل الشعراء مع القوافي بعناية فائقة. فإذا استُخدمت بكثرة مفرطة فقد تصبح القصيدة رتيبة (مملة). لاحظ كيف يتجنب ميسفيلد الرتابة في قصيدة \"حمولات\" باستخدام قافيتين فقط في كل مقطوعة: Palestine و wine، و shores و moidores، و days و trays."
+          },
+          {
+            type: 'prose',
+            en: "Assonance. This occurs when a poet introduces imperfect rhymes: 'wreck' and 'rock', 'grind' and 'ground', 'speak' and 'break' etc. It is often employed deliberately to avoid the jingling sound of a too-insistent rhyme pattern.",
+            ar: "السجع الصوتي / القافية الناقصة (Assonance): يحدث هذا عندما يُدخل الشاعر قوافي غير تامة مثل \"wreck\" و \"rock\"، و \"grind\" و \"ground\"، و \"speak\" و \"break\" إلخ. وغالباً ما يُوظف عمداً لتجنب الرنين الرتيب لنمط قافية شديد الإلحاح (مكرر بحدة)."
+          },
+          {
+            type: 'prose',
+            en: "In To a Poet a Thousand Years Hence, 'years' is made to rhyme with 'messengers', 'sky' with 'masonry' and 'wind' with 'blind'. In this way the rhymes do not fall into a sing-song pattern and the lines flow easily.",
+            ar: "في قصيدة \"إلى شاعر بعد ألف عام من الآن\"، جُعلت كلمة \"years\" تتناغم مع \"messengers\"، و \"sky\" مع \"masonry\"، و \"wind\" مع \"blind\". وبهذه الطريقة لا تقع القوافي في نمط غنائي رتيب وتنساب الأبيات بسهولة."
+          },
+          {
+            type: 'exercise',
+            en: "Find examples of assonance in Ozymandias, Lucy and the first stanza of On his Eighty-sixth Birthday, and explain how they help to vary the rhyme schemes used.",
+            ar: "ابحث عن أمثلة للقافية الناقصة في قصائد \"أوزيماندياس\"، و \"لوسي\"، والمقطوعة الأولى من قصيدة \"في عيد ميلاده السادس والثمانين\"، واشرح كيف تساعد في تنويع مخططات القافية المستخدمة."
+          }
+        ]
+      },
+      {
+        id: 'part-10',
+        number: 10,
+        category: 'Sound Devices | الأساليب الصوتية',
+        enTitle: 'Sound Devices: Rhythm',
+        arTitle: 'الأساليب الصوتية: الإيقاع',
+        pages: 'Pages 11–12 (pp. 21–22)',
+        blocks: [
+          {
+            type: 'prose',
+            en: "Rhythm. Poetry has much in common with music. When we read a poem aloud, it is nearly always possible to notice that the sounds used follow a definite pattern and are meant to appeal to the ear. This pattern of sounds which a poet imposes on the language he uses is called rhythm and it is the most striking of all sound devices.",
+            ar: "الإيقاع (Rhythm): يشترك الشعر في الكثير مع الموسيقى. فعندما نقرأ قصيدة بصوت عالٍ، يكاد يكون من الممكن دائماً ملاحظة أن الأصوات المستخدمة تتبع نمطاً محدداً ويُقصد بها أن تروق للأذن (تطرب الأذن). ويُسمى هذا النمط من الأصوات الذي يفرضه الشاعر على اللغة التي يستخدمها \"الإيقاع\"، وهو أبرز الأساليب الصوتية جميعاً."
+          },
+          {
+            type: 'prose',
+            en: "A poem may be reduced to a meaningless jingle if the sound does not closely match the sense. The rhythm of a poem must always help to convey the poet's intention and give us some indication of his mood.",
+            ar: "قد تنحدر القصيدة إلى مجرد رنين لفظي لا معنى له إذا لم يتطابق الصوت تطابقاً وثيقاً مع المعنى. ويجب أن يساعد إيقاع القصيدة دائماً في نقل نية الشاعر وإعطائنا مؤشراً على حالته المزاجية."
+          },
+          {
+            type: 'prose',
+            en: "Notice how in the lines from The Ancient Mariner the rhythm of 'The fair breeze blew, the white foam flew' matches the speed of the ship. When the ship stops, the rhythm alters and the pace of the poem becomes much slower:",
+            ar: "لاحظ كيف أن إيقاع بيت \"هب النسيم العليل، وتطاير الزبد الأبيض\" في قصيدة \"الملاح القديم\" يتطابق مع سرعة السفينة. وعندما تتوقف السفينة، يتغير الإيقاع وتصبح وتيرة القصيدة أبطأ بكثير:"
+          },
+          {
+            type: 'poetry',
+            poemName: 'The Ancient Mariner',
+            en: "Day after day, day after day,\nWe stuck, nor breath nor motion;",
+            ar: "يوماً بعد يوم، يوماً بعد يوم،\nعلقنا، فلا نسمة هواء ولا حركة؛"
+          },
+          {
+            type: 'prose',
+            en: "Wordsworth does something similar in Lucy. The last lines of the first two stanzas ('And very few to love', 'Is shining in the sky') have the same rhythm. The last line of the final stanza ('The difference to me') is, however, a foot short and is deliberately meant to jar. It is discordant and at once conveys the poet's sorrow.",
+            ar: "ويفعل وردزورث شيئاً مشابهاً في قصيدة \"لوسي\". فالأبيات الأخيرة من المقطوعتين الأوليين (\"وقليلون جداً ليحبوها\"، \"تسطع في السماء\") لها الإيقاع نفسه. أما البيت الأخير من المقطوعة الختامية (\"الفرق بالنسبة لي\") فهو ينقص تفعيلة شعرية واحدة، ويُقصد به عمداً أن يُحدث نشازاً (هزة). إنه غير متناغم وينقل على الفور حزن الشاعر."
+          },
+          {
+            type: 'prose',
+            en: "In On his Eighty-sixth Birthday Hardy maintains the same sound pattern throughout and the gentle rhythm emphasizes the poet's quiet resignation to life. The repetitions echo the rhythm of the opening lines of each stanza and slow down the pace of the poem.",
+            ar: "في قصيدة \"في عيد ميلاده السادس والثمانين\"، يحافظ هاردي على النمط الصوتي نفسه طوال القصيدة، ويؤكد الإيقاع الهادئ على استسلام الشاعر الهادئ (تقبله السلمي) للحياة. وتردد التكرارات صدى إيقاع الأبيات الافتتاحية لكل مقطوعة وتبطئ من وتيرة القصيدة."
+          }
+        ]
+      }
+    ];
+
+    // State Management
+    let showArabic = true;
+    let availableVoices = [];
+    let selectedVoice = null;
+    let activePartId = null;
+    let activeBlockEl = null;
+    let isPaused = false;
+    let speechQueue = [];
+    let currentQueueIndex = 0;
+    let partRates = {}; // Stores chosen speed rate per part
+
+    // Initialize default rates (0.72x slow default)
+    STUDY_PARTS.forEach(p => {
+      partRates[p.id] = 0.72;
+    });
+
+    // DOM Elements
+    const partsWrapper = document.getElementById('parts-wrapper');
+    const desktopNav = document.getElementById('desktop-nav');
+    const drawerNav = document.getElementById('drawer-nav');
+    const horizontalNav = document.getElementById('horizontal-nav');
+    const voiceSelect = document.getElementById('voice-select');
+    const toggleArBtn = document.getElementById('toggle-ar-btn');
+    const toggleArText = document.getElementById('toggle-ar-text');
+    const globalStopBtn = document.getElementById('global-stop-btn');
+    const mobileNavBtn = document.getElementById('mobile-nav-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+    const toastBox = document.getElementById('toast-box');
+    const toastMsg = document.getElementById('toast-msg');
+    const toastIcon = document.getElementById('toast-icon');
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '🔊') {
+      toastMsg.textContent = msg;
+      toastIcon.textContent = icon;
+      toastBox.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Load English Voices for Web Speech API
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceSelect.innerHTML = '<option value="">المتصفح لا يدعم الصوت</option>';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      availableVoices = englishVoices.length > 0 ? englishVoices : voices;
+
+      voiceSelect.innerHTML = '';
+      if (availableVoices.length === 0) {
+        voiceSelect.innerHTML = '<option value="">صوت إنجليزي افتراضي</option>';
+        return;
+      }
+
+      // Prefer clear UK/US English voices
+      let preferredIndex = availableVoices.findIndex(v =>
+        v.name.includes('Google UK English') ||
+        v.name.includes('Google US English') ||
+        v.name.includes('Daniel') ||
+        v.name.includes('Samantha') ||
+        v.lang === 'en-GB' ||
+        v.lang === 'en-US'
+      );
+      if (preferredIndex === -1) preferredIndex = 0;
+
+      availableVoices.forEach((voice, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${voice.name.replace(/Microsoft |Google /g, '')} (${voice.lang})`;
+        if (idx === preferredIndex) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+
+      selectedVoice = availableVoices[preferredIndex];
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener('change', (e) => {
+      const idx = parseInt(e.target.value, 10);
+      if (!isNaN(idx) && availableVoices[idx]) {
+        selectedVoice = availableVoices[idx];
+        showToast(`تم اختيار الصوت: ${selectedVoice.name}`, '🎙️');
+      }
+    });
+
+    // Render Navigation Links (Desktop Sidebar, Mobile Drawer, Mobile Horizontal Bar)
+    function renderNavigation() {
+      desktopNav.innerHTML = '';
+      drawerNav.innerHTML = '';
+      horizontalNav.innerHTML = '';
+
+      STUDY_PARTS.forEach((part) => {
+        // 1. Desktop Sidebar Item
+        const dLink = document.createElement('a');
+        dLink.href = `#${part.id}`;
+        dLink.className = 'block p-2.5 rounded-xl hover:bg-amber-50 border border-transparent hover:border-amber-200 transition group';
+        dLink.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-amber-500 group-hover:text-white text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
+              ${part.number}
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 group-hover:text-amber-900 truncate">${part.arTitle}</p>
+              <p class="text-[11px] font-english text-slate-500 truncate mt-0.5" dir="ltr">${part.enTitle}</p>
+            </div>
+          </div>
+        `;
+        desktopNav.appendChild(dLink);
+
+        // 2. Mobile Drawer Item
+        const mLink = dLink.cloneNode(true);
+        mLink.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+        });
+        drawerNav.appendChild(mLink);
+
+        // 3. Mobile Horizontal Pill
+        const hPill = document.createElement('a');
+        hPill.href = `#${part.id}`;
+        hPill.className = 'shrink-0 px-3 py-1.5 rounded-full bg-slate-800 hover:bg-amber-600 text-xs font-semibold text-slate-200 hover:text-white border border-slate-700 transition';
+        hPill.textContent = `بارت ${part.number}: ${part.arTitle.split(':')[1] || part.arTitle}`;
+        horizontalNav.appendChild(hPill);
+      });
+    }
+
+    // Render All 10 Study Parts
+    function renderStudyParts() {
+      partsWrapper.innerHTML = '';
+
+      STUDY_PARTS.forEach((part) => {
+        const section = document.createElement('section');
+        section.id = part.id;
+        section.className = 'scroll-mt-32 bg-white rounded-3xl shadow-sm border border-stone-200/90 overflow-hidden transition-all';
+
+        // Section Header + Integrated Slow Audio Player Bar
+        const headerHTML = `
+          <div class="bg-slate-50 border-b border-stone-200 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm">
+                  الجزء ${part.number} / 10
+                </span>
+                <span class="text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-stone-200">
+                  ${part.category}
+                </span>
+              </div>
+              <span class="text-xs font-english font-medium text-slate-500 bg-stone-200/60 px-2.5 py-1 rounded-lg" dir="ltr">
+                ${part.pages}
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+              ${part.arTitle}
+            </h3>
+            <h4 class="text-base sm:text-lg font-bold font-english text-amber-800 mt-0.5" dir="ltr">
+              ${part.enTitle}
+            </h4>
+
+            <!-- Dedicated Slow Audio Player Bar for this Part -->
+            <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-900 text-white shadow-inner flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="player-bar-${part.id}">
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Play Slow Button -->
+                <button onclick="playPart('${part.id}')" id="play-btn-${part.id}" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                  </svg>
+                  <span>قراءة البارت ببطء</span>
+                </button>
+
+                <!-- Pause / Resume Button -->
+                <button onclick="togglePausePart('${part.id}')" id="pause-btn-${part.id}" class="hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-amber-300 font-semibold text-xs sm:text-sm transition">
+                  <span id="pause-label-${part.id}">إيقاف مؤقت</span>
+                </button>
+
+                <!-- Stop Button -->
+                <button onclick="stopAllSpeech()" id="stop-btn-${part.id}" class="hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs sm:text-sm transition">
+                  <span>إيقاف</span>
+                </button>
+              </div>
+
+              <!-- Speed Selector & Status Indicator -->
+              <div class="flex items-center justify-between sm:justify-end gap-3">
+                <div id="status-badge-${part.id}" class="hidden items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span id="status-text-${part.id}">يقرأ الآن...</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <label for="rate-${part.id}" class="text-xs text-slate-300">السرعة:</label>
+                  <select id="rate-${part.id}" onchange="changePartRate('${part.id}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold focus:outline-none focus:border-amber-500">
+                    <option value="0.5">0.5x (بطيء جداً)</option>
+                    <option value="0.72" selected>0.72x (بطيء - موصى به)</option>
+                    <option value="0.85">0.85x (متوسط)</option>
+                    <option value="1.0">1.0x (طبيعي)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Content Blocks Container
+        const blocksContainer = document.createElement('div');
+        blocksContainer.className = 'p-5 sm:p-6 space-y-5';
+
+        part.blocks.forEach((block, bIdx) => {
+          const blockId = `${part.id}-block-${bIdx}`;
+          const card = document.createElement('div');
+          card.id = blockId;
+          card.dataset.partId = part.id;
+          card.dataset.blockIndex = bIdx;
+
+          if (block.type === 'poetry') {
+            card.className = 'poetry-card rounded-2xl p-4 sm:p-5 border border-amber-300/80 shadow-sm transition-all duration-300';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-amber-200/80 text-amber-950 text-xs font-bold font-english" dir="ltr">
+                  📜 ${block.poemName || 'Poetry Lines'}
+                </span>
+                <button onclick="playSingleBlock('${part.id}', ${bIdx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition shadow-sm" title="استمع للأبيات ببطء">
+                  <span>🔊</span>
+                  <span>استمع للأبيات</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <!-- English Poetry Lines -->
+                <div dir="ltr" class="bg-white/80 rounded-xl p-4 border border-amber-200/60">
+                  <pre class="font-poetry italic text-slate-900 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">${block.en}</pre>
+                </div>
+                <!-- Arabic Poetry Translation -->
+                <div class="ar-translation bg-amber-100/50 rounded-xl p-4 border border-amber-200/60">
+                  <pre class="font-arabicSerif text-slate-800 text-base sm:text-lg leading-relaxed whitespace-pre-wrap">${block.ar}</pre>
+                </div>
+              </div>
+            `;
+          } else if (block.type === 'exercise') {
+            card.className = 'rounded-2xl p-4 sm:p-5 bg-sky-50/70 border border-sky-200 transition-all duration-300';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">
+                  ✍️ سؤال تطبيقي / تمرين من الكتاب
+                </span>
+                <button onclick="playSingleBlock('${part.id}', ${bIdx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold transition shadow-sm">
+                  <span>🔊</span>
+                  <span>قراءة السؤال</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div dir="ltr" class="font-english text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line bg-white p-4 rounded-xl border border-sky-100">${block.en}</div>
+                <div class="ar-translation font-arabic text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line bg-sky-100/50 p-4 rounded-xl border border-sky-200/70">${block.ar}</div>
+              </div>
+            `;
+          } else {
+            // Standard Prose Explanation Block
+            card.className = 'rounded-2xl p-4 sm:p-5 bg-stone-50/80 border border-stone-200/80 hover:border-stone-300 transition-all duration-300';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold text-slate-400">فقرة ${bIdx + 1}</span>
+                <button onclick="playSingleBlock('${part.id}', ${bIdx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-stone-200 hover:border-amber-300 text-xs font-semibold transition shadow-sm" title="قراءة هذه الفقرة ببطء">
+                  <span>🔊</span>
+                  <span>قراءة الفقرة ببطء</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <!-- English Original Text -->
+                <div dir="ltr" class="font-english text-slate-900 text-sm sm:text-[15.5px] leading-7 bg-white p-4 rounded-xl border border-stone-200/70 shadow-2xs">
+                  ${block.en}
+                </div>
+                <!-- Arabic Translation -->
+                <div class="ar-translation font-arabic text-slate-800 text-sm sm:text-[15.5px] leading-7 bg-amber-50/40 p-4 rounded-xl border border-amber-200/50">
+                  ${block.ar}
+                </div>
+              </div>
+            `;
+          }
+
+          blocksContainer.appendChild(card);
+        });
+
+        section.innerHTML = headerHTML;
+        section.appendChild(blocksContainer);
+        partsWrapper.appendChild(section);
+      });
+    }
+
+    // Update Speed Rate for a Part
+    window.changePartRate = function(partId, newRate) {
+      partRates[partId] = parseFloat(newRate);
+      showToast(`تم ضبط سرعة القراءة على ${newRate}x`, '⏱️');
+      // If currently playing this part, restart current block with new speed
+      if (activePartId === partId && !isPaused) {
+        window.speechSynthesis.cancel();
+        speakNextInQueue();
+      }
+    };
+
+    // Clear active UI highlights & buttons
+    function resetSpeechUI() {
+      if (activeBlockEl) {
+        activeBlockEl.classList.remove('speaking-highlight');
+        activeBlockEl = null;
+      }
+      STUDY_PARTS.forEach(p => {
+        const playBtn = document.getElementById(`play-btn-${p.id}`);
+        const pauseBtn = document.getElementById(`pause-btn-${p.id}`);
+        const stopBtn = document.getElementById(`stop-btn-${p.id}`);
+        const statusBadge = document.getElementById(`status-badge-${p.id}`);
+        if (playBtn) playBtn.classList.remove('hidden');
+        if (pauseBtn) pauseBtn.classList.add('hidden');
+        if (stopBtn) stopBtn.classList.add('hidden');
+        if (statusBadge) {
+          statusBadge.classList.add('hidden');
+          statusBadge.classList.remove('flex');
+        }
+      });
+      globalStopBtn.classList.add('hidden');
+      globalStopBtn.classList.remove('flex');
+    }
+
+    // Stop All Speech
+    window.stopAllSpeech = function() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      speechQueue = [];
+      currentQueueIndex = 0;
+      activePartId = null;
+      isPaused = false;
+      resetSpeechUI();
+    };
+
+    // Speak next item in the queue
+    function speakNextInQueue() {
+      if (currentQueueIndex >= speechQueue.length) {
+        stopAllSpeech();
+        showToast('اكتملت قراءة الجزء بنجاح ✅', '✅');
+        return;
+      }
+
+      const item = speechQueue[currentQueueIndex];
+      const partId = item.partId;
+      const blockEl = document.getElementById(`${partId}-block-${item.blockIndex}`);
+
+      // Highlight active paragraph/poetry block
+      if (activeBlockEl) {
+        activeBlockEl.classList.remove('speaking-highlight');
+      }
+      if (blockEl) {
+        activeBlockEl = blockEl;
+        blockEl.classList.add('speaking-highlight');
+        blockEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // Update status text
+      const statusText = document.getElementById(`status-text-${partId}`);
+      if (statusText) {
+        statusText.textContent = `يقرأ فقرة ${item.blockIndex + 1} من ${item.totalBlocks}...`;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(item.text);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = partRates[partId] || 0.72;
+      utterance.pitch = 1.0;
+
+      utterance.onend = () => {
+        if (activePartId === partId && !isPaused) {
+          currentQueueIndex++;
+          // Small natural pause between blocks
+          setTimeout(() => {
+            if (activePartId === partId && !isPaused) {
+              speakNextInQueue();
+            }
+          }, 350);
+        }
+      };
+
+      utterance.onerror = (e) => {
+        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+          console.error('Speech error:', e);
+          stopAllSpeech();
+          showToast('تعذر تشغيل الصوت في هذا المتصفح', '⚠️');
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Play Entire Part Slowly
+    window.playPart = function(partId) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم ميزة القراءة الصوتية', '⚠️');
+        return;
+      }
+
+      stopAllSpeech();
+
+      const part = STUDY_PARTS.find(p => p.id === partId);
+      if (!part) return;
+
+      activePartId = partId;
+      isPaused = false;
+
+      // Build queue from all English blocks in this part
+      speechQueue = part.blocks.map((b, idx) => ({
+        partId: part.id,
+        blockIndex: idx,
+        totalBlocks: part.blocks.length,
+        text: b.en.replace(/\n+/g, '. ')
+      }));
+      currentQueueIndex = 0;
+
+      // Update UI controls for this part
+      document.getElementById(`play-btn-${partId}`).classList.add('hidden');
+      const pauseBtn = document.getElementById(`pause-btn-${partId}`);
+      const stopBtn = document.getElementById(`stop-btn-${partId}`);
+      const statusBadge = document.getElementById(`status-badge-${partId}`);
+      document.getElementById(`pause-label-${partId}`).textContent = 'إيقاف مؤقت';
+
+      pauseBtn.classList.remove('hidden');
+      stopBtn.classList.remove('hidden');
+      statusBadge.classList.remove('hidden');
+      statusBadge.classList.add('flex');
+
+      globalStopBtn.classList.remove('hidden');
+      globalStopBtn.classList.add('flex');
+
+      showToast(`بدأت القراءة البطيئة للجزء ${part.number} (${partRates[partId]}x)`, '🎧');
+      speakNextInQueue();
+    };
+
+    // Play a Single Paragraph or Poetry Stanza Slowly
+    window.playSingleBlock = function(partId, blockIndex) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم ميزة القراءة الصوتية', '⚠️');
+        return;
+      }
+
+      stopAllSpeech();
+
+      const part = STUDY_PARTS.find(p => p.id === partId);
+      if (!part || !part.blocks[blockIndex]) return;
+
+      activePartId = partId;
+      isPaused = false;
+
+      speechQueue = [{
+        partId: part.id,
+        blockIndex: blockIndex,
+        totalBlocks: part.blocks.length,
+        text: part.blocks[blockIndex].en.replace(/\n+/g, '. ')
+      }];
+      currentQueueIndex = 0;
+
+      const stopBtn = document.getElementById(`stop-btn-${partId}`);
+      const statusBadge = document.getElementById(`status-badge-${partId}`);
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      if (statusBadge) {
+        statusBadge.classList.remove('hidden');
+        statusBadge.classList.add('flex');
+      }
+      globalStopBtn.classList.remove('hidden');
+      globalStopBtn.classList.add('flex');
+
+      speakNextInQueue();
+    };
+
+    // Pause / Resume Current Part
+    window.togglePausePart = function(partId) {
+      if (!('speechSynthesis' in window) || activePartId !== partId) return;
+
+      const pauseLabel = document.getElementById(`pause-label-${partId}`);
+      const statusText = document.getElementById(`status-text-${partId}`);
+
+      if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        pauseLabel.textContent = 'استئناف';
+        statusText.textContent = 'متوقف مؤقتاً';
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        pauseLabel.textContent = 'إيقاف مؤقت';
+        statusText.textContent = 'يقرأ الآن...';
+      }
+    };
+
+    // Toggle Arabic Translation Visibility
+    toggleArBtn.addEventListener('click', () => {
+      showArabic = !showArabic;
+      const arBlocks = document.querySelectorAll('.ar-translation');
+      arBlocks.forEach(el => {
+        if (showArabic) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      toggleArText.textContent = showArabic ? 'إخفاء الترجمة العربية' : 'إظهار الترجمة العربية';
+      showToast(showArabic ? 'تم إظهار الترجمة العربية' : 'تم إخفاء الترجمة لاختبار نفسك', '📖');
+    });
+
+    // Global Stop Button
+    globalStopBtn.addEventListener('click', () => {
+      stopAllSpeech();
+      showToast('تم إيقاف القراءة الصوتية', '⏹️');
+    });
+
+    // Mobile Drawer Controls
+    mobileNavBtn.addEventListener('click', () => {
+      mobileDrawer.classList.remove('hidden');
+    });
+    closeDrawerBtn.addEventListener('click', () => {
+      mobileDrawer.classList.add('hidden');
+    });
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target === mobileDrawer) {
+        mobileDrawer.classList.add('hidden');
+      }
+    });
+
+    // Cancel speech on page unload
+    window.addEventListener('beforeunload', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    // Initial Render
+    renderNavigation();
+    renderStudyParts();
+  </script>
+</body>
+</html>
